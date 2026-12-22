@@ -1,0 +1,31 @@
+qid	category	query_tr	query_en	query_mt
+C01	dahiliye	Kedilerde kronik böbrek hastalığında beslenmenin etkileri	Effects of diet in cats with chronic kidney disease	The effects of diet in cats in chronic kidney disease
+C02	dahiliye	Köpeklerde diabetes mellitus tedavisinde insülin protokolleri	Insulin protocols for treating diabetes mellitus in dogs	Insulin protocols in the treatment of diabetes mellitus in dogs
+C03	dahiliye	Kedilerde hipertiroidizm tanısı ve tedavi seçenekleri	Diagnosis and treatment options for hyperthyroidism in cats	The cat diagnosis of hyperthyroidism and treatment options
+C04	dahiliye	Köpeklerde Cushing sendromunun tanısında kullanılan testler	Diagnostic tests for Cushing's syndrome in dogs	Tests used on dogs to diagnose Cushing's syndrome
+C05	dahiliye	Köpeklerde kronik enteropati ve bağırsak mikrobiyotası	Chronic enteropathy and gut microbiota in dogs	Chronic enteropathy and bowel microbiotas in dogs.
+C06	dahiliye	Kedilerde enfeksiyöz peritonitis (FIP) tedavisi	Treatment of feline infectious peritonitis (FIP)	Infectious peritoneitis (FIP) treatment for cats
+C07	dahiliye	Köpeklerde miksomatöz mitral kapak hastalığının seyri	Progression of myxomatous mitral valve disease in dogs	The course of mixomatous mitral valve disease in dogs
+C08	dahiliye	Köpeklerde lenfoma kemoterapisi ve sağkalım süresi	Lymphoma chemotherapy and survival time in dogs	In dogs, it's lymphoma chemo and recovery time.
+C09	dahiliye	Köpeklerde akut pankreatit tanısında spesifik lipaz testi	Specific lipase testing in the diagnosis of acute pancreatitis in dogs	A specific lipase test for acute pancreatitis in dogs
+C10	dahiliye	Köpek ve kedilerde obezite ve kilo verme programları	Obesity and weight loss programs in dogs and cats	Obesity and weight loss programs in dogs and cats
+C11	ortopedi	Köpeklerde kranial çapraz bağ kopmasının cerrahi tedavisi	Surgical treatment of cranial cruciate ligament rupture in dogs	Surgery treatment for cranial severing of cords in dogs
+C12	ortopedi	Köpeklerde kalça displazisinin erken tanısı	Early diagnosis of hip dysplasia in dogs	Early diagnosis of hip dysplasia in dogs
+C13	ortopedi	Köpeklerde osteoartrit ağrısının yönetimi	Management of osteoarthritis pain in dogs	The management of osteoartritis in dogs
+C14	ortopedi	Atlarda topallık değerlendirmesi ve tanı yöntemleri	Lameness evaluation and diagnostic methods in horses	Clumsy assessment and diagnostic methods on horses
+C15	ortopedi	Sığırlarda ayak hastalıkları ve topallık	Claw disorders and lameness in dairy cattle	Foot disease and lameness in cattle
+C16	solunum	Köpeklerde kennel öksürüğü etkenleri	Causative agents of canine infectious respiratory disease complex	It's the effects of the Kennel cough on dogs.
+C17	solunum	Kedilerde astım tanısı ve tedavisi	Diagnosis and treatment of feline asthma	Asthma diagnosis and treatment in cats
+C18	solunum	Brakisefalik köpeklerde solunum yolu obstrüksiyon sendromu	Brachycephalic obstructive airway syndrome in dogs	Braksephalic dogs have respiratory tract obstruction syndrome.
+C19	solunum	Buzağılarda solunum yolu hastalığı risk faktörleri	Risk factors for bovine respiratory disease in calves	Risk factors for respiratory disease in calfs
+C20	solunum	Atlarda astım ve inflamatuvar hava yolu hastalığı	Equine asthma and inflammatory airway disease	Horse asthma and inflammatory airway disease
+C21	farmakoloji	Köpeklerde NSAİİ kullanımının yan etkileri	Adverse effects of NSAID use in dogs	Side effects of NSAI use in dogs
+C22	farmakoloji	Veteriner hekimlikte antimikrobiyal direnç ve antibiyotik kullanımı	Antimicrobial resistance and antibiotic use in veterinary medicine	The use of antimicrobial resistance and antibiotics in veterinary medicine
+C23	farmakoloji	Köpek ve kedilerde gabapentin ile ağrı tedavisi	Gabapentin for pain management in dogs and cats	Pain treatment with gabapentin in dogs and cats
+C24	farmakoloji	Kedilerde anestezi sırasında kullanılan sedatif ilaçlar	Sedative drugs used for anesthesia in cats	Sedative drugs used in cats during anesthesia
+C25	farmakoloji	Sığırlarda mastitis tedavisinde antibiyotik seçimi	Antibiotic selection for mastitis treatment in dairy cows	Antibiotic selection of cattle to treat mastitis
+C26	enfeksiyon	Köpeklerde parvovirus enfeksiyonunun tedavisi	Treatment of canine parvovirus infection	The cure for parvovirus infection in dogs
+C27	enfeksiyon	Köpeklerde leishmaniasis tanısı ve tedavisi	Diagnosis and treatment of canine leishmaniasis	The diagnosis and treatment of leishmaniasis in dogs
+C28	enfeksiyon	Domuzlarda Afrika domuz vebası bulaşma yolları	Transmission routes of African swine fever in pigs	Ways for pigs to infect African swine.
+C29	enfeksiyon	Kanatlılarda kuş gribi salgınları	Avian influenza outbreaks in poultry	Avian flu epidemics on the wings.
+C30	enfeksiyon	Sığırlarda şap hastalığına karşı aşılama	Vaccination against foot-and-mouth disease in cattle	Injection of cattle versus smack disease

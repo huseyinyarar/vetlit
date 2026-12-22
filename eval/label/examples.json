@@ -1,0 +1,14 @@
+[
+  {
+    "qid": "C20",
+    "para_id": "PMC6985200_p028",
+    "rel": 1,
+    "reason": "Paragraf atlarda astımın iki biçimini (RAO ve inflamatuvar hava yolu hastalığı), klinik özelliklerini ve küf/toz kaynaklı etiyolojisini anlatıyor; soruya doğrudan bilgi katıyor."
+  },
+  {
+    "qid": "C20",
+    "para_id": "PMC7438831_p053",
+    "rel": 0,
+    "reason": "Makale atlarda astımla ilgili, ama bu paragraf yalnızca çalışmanın yöntemini (odak grup görüşmeleri, ses kaydı, tematik analiz) anlatıyor; hastalık hakkında bilgi vermiyor."
+  }
+]

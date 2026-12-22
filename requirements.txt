@@ -1,0 +1,25 @@
+# Önce torch (CUDA'lı) kurulur, sonra bu dosya:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+# Sürüm sınırları bilinçli: transformers 5.x, torch < 2.6'yı devre dışı bırakır ve PyPI'den
+# CUDA'sız torch çeker. accelerate / FlagEmbedding / datasets aynı nedenle kurulmaz.
+torch==2.5.1
+transformers>=4.51,<5
+sentence-transformers>=5,<6
+huggingface_hub<1
+tokenizers<0.23
+requests
+lxml
+tqdm
+numpy
+pandas
+scipy
+bm25s
+PyStemmer
+faiss-cpu
+sentencepiece
+sacremoses
+streamlit
+tabulate
+openpyxl
+matplotlib

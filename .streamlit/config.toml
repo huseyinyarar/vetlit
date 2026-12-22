@@ -1,0 +1,24 @@
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#f6f8f7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1e293b"
+linkColor = "#0f766e"
+borderColor = "#dfe7e4"
+baseRadius = "0.7rem"
+font = "sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#edf3f1"
+secondaryBackgroundColor = "#ffffff"
+
+[server]
+# Yalnızca bu bilgisayardan erişilir.
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

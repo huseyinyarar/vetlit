@@ -1,0 +1,21 @@
+A,B,MRR@10 A,MRR@10 B,p,anlamlı (Holm)
+bm25 (TR),bm25_mt (TR),0.141,0.76,1.720289860725931e-10,evet
+bm25 (TR),dense (TR),0.141,0.893,9.917806122378998e-12,evet
+bm25 (TR),hybrid (TR),0.141,0.941,3.9287051069844644e-12,evet
+bm25 (TR),hybrid_rr (TR),0.141,0.92,5.1769490489805224e-12,evet
+bm25 (TR),bm25 (EN),0.141,0.927,4.714870093248453e-12,evet
+bm25_mt (TR),dense (TR),0.76,0.893,0.07282325848287369,hayır
+bm25_mt (TR),hybrid (TR),0.76,0.941,0.0012184751863855803,evet
+bm25_mt (TR),hybrid_rr (TR),0.76,0.92,0.008825203325375139,hayır
+dense (TR),hybrid (TR),0.893,0.941,0.2937033464109359,hayır
+dense (TR),hybrid_rr (TR),0.893,0.92,0.6423578878490398,hayır
+dense (TR),dense (EN),0.893,0.944,0.29735416017921634,hayır
+hybrid (TR),hybrid_rr (TR),0.941,0.92,0.5426962406129814,hayır
+hybrid (TR),hybrid (EN),0.941,0.945,0.854301294356176,hayır
+hybrid_rr (TR),hybrid_rr (EN),0.92,0.957,0.5041103737496229,hayır
+bm25 (EN),dense (EN),0.927,0.944,0.5178460411610328,hayır
+bm25 (EN),hybrid (EN),0.927,0.945,0.6415443007086425,hayır
+bm25 (EN),hybrid_rr (EN),0.927,0.957,0.4973891159313364,hayır
+dense (EN),hybrid (EN),0.944,0.945,0.6406378728049009,hayır
+dense (EN),hybrid_rr (EN),0.944,0.957,0.8064137000147145,hayır
+hybrid (EN),hybrid_rr (EN),0.945,0.957,0.8127477680550576,hayır

@@ -1,0 +1,101 @@
+No	rel	gerekce
+1	1	ASF için dolaylı bulaşma yolları (kamyon, ziyaretçi, fomit) anlatılıyor
+2	1	Buzağı satın alma, grup büyüklüğü ile solunum hastalığı ilişkisi risk faktörü
+3	0	Sığır solunum kompleksi, köpek değil
+4	0	Domuz parvovirüsü, köpek tedavisi değil
+5	0	Giriş yolları özeti, bulaşma yolları hakkında bilgi çok az
+6	1	AMR ile antimikrobiyal kullanım ilişkisi ve hayvan-insan aktarımı
+7	0	İş stresi, konu dışı
+8	0	Yöntemsel amaç cümlesi, tanı/tedavi bilgisi yok
+9	0	Şap klinik bulguları, tırnak hastalığı değil
+10	1	CCL cerrahi teknikleri ve komplikasyonlar
+11	1	ASFV bulaşma yolları, fomit, kene, et ürünleri
+12	1	BRD risk faktörleri: taşıma, karıştırma, hava
+13	0	Genel gelişim riski, köpek enteropati-mikrobiyota bağı yok
+14	1	Köpek OA ağrısı, NSAİİ ve alternatif yönetim
+15	0	Leptospiroz tanısı, Cushing değil
+16	1	Aşırı uzamış tırnak ile topallık riski (OR)
+17	1	HPAI salgını epidemiyolojisi ve yayılımı
+18	0	At anestezisi, BOAS değil
+19	1	CCL cerrahisi sonrası sonuçlar
+20	1	Atlarda astım etiyolojisi, viral/bakteriyel etkenler
+21	0	Balık bağışıklığı, konu dışı
+22	1	Kuru dönem antibiyotik tedavisi ve ilaç seçimi
+23	1	Mastitis antibiyotik tedavisi karar ilkeleri
+24	0	Köpek epidural, kedi değil
+25	1	FIP tedavisi ve sağkalım verisi
+26	0	Dergi listesi, alakasız
+27	0	Köpek ishal koenfeksiyonu, solunum etkeni değil
+28	1	Kanatlı AIV havadan yayılım, salgın bağlamı
+29	0	Bruselloz, BRD değil
+30	0	Giriş cümleleri, bilgi katmıyor
+31	0	Pug omurilik, CCL değil
+32	0	Köpek epidural analjezi
+33	1	Hindi HPAI salgını, risk faktörleri çalışması bağlamı
+34	0	Obezite kriterleri, insülin protokolü yok
+35	1	Toz maruziyeti ve atlarda astım ilişkisi
+36	1	Köpekte kilo verme programı, diyet ve kalori kısıtlama
+37	1	Almanya HPAI salgını, biyogüvenlik
+38	1	Mastitis antimikrobiyal tedavi ve direnç bilgisi
+39	1	Veteriner antibiyotik kullanımı ve direnç gelişimi
+40	0	Elektrokemoterapi, lenfoma değil
+41	0	Kohort demografisi, insülin protokolü yok
+42	0	Chiari malformasyonu, BOAS yalnızca benzetme
+43	0	Koyun toksoplazma aşısı
+44	0	Yalnızca prevalans, tedavi/duyarlılık yok
+45	1	Kedide propofol ve anestezi indüksiyonu dozları
+46	0	Akut ishal, kapsam dışı
+47	0	ACL kinematiği, kalça displazisi değil
+48	0	Leishmaniasis epidemiyolojisi, tanı/tedavi yok
+49	1	Köpek IBD ve safra asidi/mikrobiyota değişimleri
+50	0	Süt çiftliği antibiyotik, at topallığı değil
+51	1	Köpeklerde kilo verme sonuçları, BCS değişimi
+52	1	CCL cerrahi seçenekleri ve komplikasyon özeti
+53	1	Veteriner AMR ve kullanım, aktarım
+54	0	Mast hücreli lösemi, MMVD değil
+55	1	Sığırda şap aşısı koruyuculuğu, DIVA
+56	0	CIE tanımı, mikrobiyota yok
+57	0	Diyabetli köpek mikrobiyotası, insülin protokolü yok
+58	0	Anti-NGF yan etkisi, NSAİİ değil
+59	1	Atlarda mera astımı klinik ve tanı
+60	1	Atlarda astım fenotipleri ve klinik bulgular
+61	0	Sahip röportajı, alakasız
+62	1	Mastitis patojenlerinde antibiyotik direnci
+63	1	ASF yayılımında domuz hareketi ve ticaret
+64	1	Sığır şap aşılama stratejisi ve bağışıklık varsayımı
+65	1	Kedi-köpek premedikasyon ve anestezi rejimi
+66	0	Kastrasyon riski, insülin tedavisi yok
+67	0	OA genel giriş, ağrı yönetimi bilgisi yok
+68	0	Beyin morfolojisi, BOAS yalnızca anılıyor
+69	0	Leishmania biyopsi, Cushing değil
+70	0	Broyler beslenme, alakasız
+71	0	Örnek toplama yöntemi
+72	0	Babesia yöntemi, pankreatit tanı bilgisi yok
+73	0	PCR sınırlılığı, bulaşma yolu bilgisi yok
+74	0	Omurilik yaralanması, CCL değil
+75	0	Epilepsi, alakasız
+76	0	Mycoplasma bovis bulaşma, antibiyotik seçimi yok
+77	0	Bilişsel bozukluk, Cushing değil
+78	1	Tırnak bakımı ve topallık farkındalığı süt sığırı
+79	1	Buzağı BRD risk faktörleri: cinsiyet, pasif transfer
+80	0	At kolik, alakasız
+81	0	ADA yöntemi, tanı/tedavi bilgisi yok
+82	1	OA yönetim önerileri, multimodal tedavi
+83	1	Mastitiste antibiyotik kullanım örüntüleri ve etkinlik
+84	0	Kedi DJD, gabapentin yalnızca geçerken anılıyor
+85	1	Leishmania tanı serolojisi (IFAT, ELISA, rK39) ve evreleme
+86	0	Metformin tavşan, insülin yok
+87	1	Etiyoloji kültürü ve patojene göre tedavi kararı
+88	1	Şap aşı sonrası serolojik koruma eşikleri
+89	1	CrCL yetmezliğinde cerrahi önerisi ve konservatif seçenek
+90	0	Üveodermatolojik sendrom, Cushing değil
+91	0	Barınak veri yöntemi
+92	1	BRD risk faktörleri: mevsim, taşıma, kalabalık
+93	0	Koyun B. ovis, ASF değil
+94	0	Tarihsel aşı notu, bilgi yok
+95	1	ASF yabani-evcil domuz döngüsü ve DP-DP bulaşma
+96	0	Biyokimya yöntemi, at
+97	0	Akciğer tümörü, lenfoma değil
+98	1	FIP kuru form sağkalım ve kortikosteroid tedavisi
+99	0	Leishmania biyopsi, Cushing değil
+100	1	At topallık değerlendirmesi, tanısal anestezi ve ağrı davranışı
