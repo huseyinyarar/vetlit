@@ -9,6 +9,5 @@ __pycache__/
 models/
 node_modules/
 indexes_test/
-CLAUDE.md
 report/*.docx
 report/assets/

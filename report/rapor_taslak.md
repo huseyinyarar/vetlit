@@ -198,7 +198,7 @@ Projenin konusu, amacı, kapsamı ve "cevap üretmeyen, kaynağı gösteren sist
 | Test soruları | Başvuru kaynaklarının (ders kitapları) toplanması | 30 klinik ve 60 makale bulma sorusunun ve kapsam tanımlarının yazılması |
 | Alaka etiketleme | Etiketleme planının onaylanması | 1.247 çiftin etiketlenmesi (Claude Opus 5.5) ve 100 çiftin bağımsız kontrolü (Claude Sonnet 5.5) |
 | Arayüz | Arayüzün farklı sorularla denenmesi; eklenecek özelliklerin seçilmesi (ör. çevirinin İngilizce asıl metinle birlikte gösterilmesi); denemede kullanılan bir sorunun örnek olarak rapora eklenmesi (Tablo 11) | Özelliklerin kodlanması |
-| Analiz ve rapor | Raporun gözden geçirilmesi ve yönlendirilmesi (kapsam, takvim, anlatım) | Hata analizinin, tabloların, şekillerin ve rapor taslağının hazırlanması |
+| Analiz ve rapor | Raporun gözden geçirilmesi ve yönlendirilmesi (kapsam, anlatım) | Hata analizinin, tabloların, şekillerin ve rapor taslağının hazırlanması |
 
 *Tablo 6. Proje yürütücüsü ile üretken yapay zekâ aracı arasındaki iş bölümü.*
 
