@@ -1,169 +1,191 @@
-# VetLit: Veterinerlik Alanında Anlamsal Literatür Arama
+<div align="center">
 
-Doğal Dil İşleme dersi dönem projesi (2026), Afyon Kocatepe Üniversitesi Bilgisayar Mühendisliği.
-Proje yürütücüsü: Hüseyin YARAR · Danışman: Dr. Öğretim Üyesi Özkan ASLAN
+# 🐾 VetLit
 
-Veteriner hekim Türkçe ya da İngilizce bir soru yazar; sistem açık erişimli veteriner
-makalelerinden en alakalı paragrafları kaynak bilgisiyle (başlık, yazarlar, yıl, dergi, DOI)
-getirir. Sistem cevap **üretmez**, kaynağı gösterir.
+### Veteriner literatüründe Türkçe–İngilizce anlamsal arama
 
-Projenin bilimsel kısmı, beş arama yönteminin Türkçe ve İngilizce sorgularla karşılaştırılmasıdır.
-Ayrıntılar sonuç raporundadır (`report/rapor_taslak.md`, şekiller `report/figures/`).
+Veteriner hekim Türkçe ya da İngilizce bir soru yazar; VetLit açık erişimli İngilizce makalelerden
+en alakalı paragrafları **kaynağıyla birlikte** getirir. Cevap üretmez, kaynağı gösterir.
 
-![Arama ekranı](report/figures/sekil_3.png)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Aray%C3%BCz-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![FAISS](https://img.shields.io/badge/Vekt%C3%B6r%20arama-FAISS-0467DF)
+![Veri](https://img.shields.io/badge/Veri-Europe%20PMC%20%C2%B7%20CC%20BY-2E7D32)
 
-## Yöntemler
+**3.000 makale · 107.472 paragraf · 5 arama yöntemi · 90 test sorusu**
 
-| Kod | Yöntem |
-|---|---|
-| `bm25` | BM25 anahtar kelime araması, sorgu olduğu gibi (başlangıç yöntemi) |
-| `bm25_mt` | Türkçe soru makine çevirisiyle (opus-mt-tr-en) İngilizceye çevrilir, sonra BM25 |
-| `dense` | Çok dilli embedding (BAAI/bge-m3) + FAISS; çeviri gerekmez |
-| `hybrid` | `bm25_mt` + `dense`, Reciprocal Rank Fusion (k=60) |
-| `hybrid_rr` | `hybrid`'in ilk 50 adayı, BAAI/bge-reranker-v2-m3 ile yeniden sıralanır |
+Doğal Dil İşleme dersi dönem projesi · Afyon Kocatepe Üniversitesi Bilgisayar Mühendisliği · 2026<br>
+Proje yürütücüsü: **Hüseyin YARAR** · Danışman: **Dr. Öğretim Üyesi Özkan ASLAN**
 
-Arayüz varsayılan olarak sorgunun diline göre seçer: Türkçe → `hybrid`, İngilizce → `hybrid_rr`.
+</div>
 
-## Arayüz
+![VetLit arama ekranı](report/figures/sekil_3.png)
 
-Streamlit arayüzü (`app.py`) dört sekmeden oluşur:
+<p align="center"><sub>Türkçe bir soru: sistem hibrit aramayı kendisi seçti. Sarı vurgu soruya en yakın cümle, yeşil etiket kanıt düzeyi,
+alttaki kutu paragrafın Türkçe makine çevirisi.</sub></p>
 
-- **Arama:** her sonuç kartında künye, kanıt düzeyi, hayvan türü ve makale bölümü etiketleri,
-  sorguya en yakın cümlenin vurgusu, alaka tahmini, DOI ve Europe PMC bağlantıları ile isteğe bağlı
-  Türkçe çeviri bulunur. Türkçe soruda BM25 için kullanılan makine çevirisi de gösterilir.
-  En yüksek alaka tahmini eşiğin (%65) altında kalırsa "doğrudan cevap bulunamamış olabilir"
-  uyarısı çıkar.
-- **Yöntem karşılaştırma:** aynı soru için beş yöntemin ilk sonuçları yan yana; birden çok
-  yöntemin bulduğu makaleler işaretlenir.
-- **Değerlendirme:** iki soru setinde yöntem × sorgu dili MRR@10 grafikleri.
-- **Hakkında:** sistem mimarisi, veri ve sınırlılıklar.
+## Projede neler yapıldı?
 
-Kenar çubuğunda yöntem, sonuç sayısı, çeviri ve sıralama seçenekleri ile hayvan türü, makale
-bölümü ve yayın yılı filtreleri yer alır. Tema ve sunucu ayarları `.streamlit/config.toml`
-dosyasındadır; sunucu yalnızca bu bilgisayardan (127.0.0.1) erişilecek şekilde açılır.
+- **Veri:** Europe PMC'den 3.000 açık erişimli veteriner makalesi (yalnızca CC BY / CC0 lisanslı) indirildi ve
+  107.472 paragrafa ayrıldı. Her paragraf makalenin künyesi ve lisansıyla birlikte saklanıyor.
+- **Beş arama yöntemi:** anahtar kelime araması (BM25), çeviri + BM25, çok dilli embedding (bge-m3),
+  hibrit füzyon ve yeniden sıralama aynı sistemde çalışıyor.
+- **Ölçüm:** 90 test sorusu her yöntemde hem Türkçe hem İngilizce soruldu, 1.247 soru–paragraf çifti
+  etiketlendi ve farklar istatistiksel testlerle sınandı.
+- **Arayüz:** Streamlit'te arama, yöntem karşılaştırma, değerlendirme ve hakkında sekmeleri; sonuçların Türkçe
+  çevirisi, kanıt düzeyi etiketi ve "cevap bulunamamış olabilir" uyarısı.
+- **Rapor:** sonuç raporunun kaynağı ve şekilleri [`report/`](report/) klasöründe.
 
-## Sonuçlar (klinik soru testi, 30 soru, MRR@10)
+## Nasıl çalışır?
 
-| Yöntem | Türkçe sorgu | İngilizce sorgu |
-|---|---:|---:|
-| bm25 | 0,086 | 0,676 |
-| bm25_mt | 0,506 | – |
-| dense | 0,600 | 0,741 |
-| hybrid | **0,723** | 0,748 |
-| hybrid_rr | 0,572 | **0,848** |
+![Sistem mimarisi](report/figures/sekil_1.png)
 
-Tüm tablolar ve anlamlılık testleri: `eval/results_clinical.md`, `eval/results_synth.md`,
-`eval/analysis.md`.
+Türkçe soru iki yoldan aranır: makine çevirisiyle İngilizceye çevrilip anahtar kelime indeksinde, çeviri
+yapılmadan çok dilli modelle anlam (vektör) indeksinde. İki sonuç listesi birleştirilir. İngilizce sorularda
+en üstteki 50 aday ayrıca soruyu ve paragrafı birlikte okuyan bir modelle yeniden sıralanır.
 
-## Gereksinimler
+| Yöntem | Kod | Nasıl çalışır? |
+|---|---|---|
+| BM25 (çevirisiz) | `bm25` | Sorudaki kelimeleri paragraflarda arar (başlangıç yöntemi) |
+| Çeviri + BM25 | `bm25_mt` | Türkçe soru opus-mt-tr-en ile İngilizceye çevrilir, sonra BM25 |
+| Çok dilli embedding | `dense` | bge-m3 anlam vektörleri + FAISS; çeviri gerekmez |
+| Hibrit füzyon | `hybrid` | Çeviri + BM25 ile embedding sonuçlarını sıraya göre birleştirir (RRF) |
+| Hibrit + yeniden sıralama | `hybrid_rr` | Hibrit listenin ilk 50 adayını bge-reranker-v2-m3 yeniden puanlar |
 
-- Python 3.11, ~16 GB RAM, ~15 GB boş disk (veri, indeksler, modeller).
-- NVIDIA GPU önerilir (geliştirme: RTX 3050, 4 GB, fp16). GPU yoksa sistem CPU'da da çalışır,
-  ancak indeks üretimi saatler, yeniden sıralama birkaç saniye sürer.
-- Paket sürümleri `requirements.txt` içinde sabitlenmiştir (gerekçe dosyanın başında).
+Arayüz yöntemi sorunun diline göre kendisi seçer: Türkçe soruda hibrit füzyon, İngilizce soruda hibrit + yeniden sıralama.
 
-## Kurulum (Windows)
+## Sonuçlar
+
+MRR@10: doğru sonuç ilk sıradaysa 1, ikinci sıradaysa 1/2 puan… En iyi değer 1.
+
+| Yöntem | Makale bulma testi<br>Türkçe | Makale bulma testi<br>İngilizce | Klinik soru testi<br>Türkçe | Klinik soru testi<br>İngilizce |
+|---|---:|---:|---:|---:|
+| BM25 (çevirisiz) | 0,141 | 0,927 | 0,086 | 0,676 |
+| Çeviri + BM25 | 0,760 | – | 0,506 | – |
+| Çok dilli embedding | 0,893 | 0,944 | 0,600 | 0,741 |
+| Hibrit füzyon | **0,941** | 0,945 | **0,723** | 0,748 |
+| Hibrit + yeniden sıralama | 0,920 | **0,957** | 0,572 | **0,848** |
+
+![Yöntem ve soru diline göre sonuçlar](report/figures/sekil_2.png)
+
+- **Çeviri yapılmazsa** Türkçe soruyla İngilizce makale bulunamıyor (BM25: 0,141 ve 0,086).
+- **Hibrit füzyon** Türkçe sorularda İngilizce sorular kadar başarılı (0,941'e karşı 0,945; 0,723'e karşı 0,748).
+- **Genel amaçlı çeviri modeli** veteriner terimlerinde sık hata yapıyor: 30 klinik sorunun 13'ünde
+  ("topallık" → *clumsy*, "şap" → *smack disease*).
+- **Yeniden sıralama** İngilizcede en iyi sonucu veriyor, Türkçede başarıyı düşürüyor.
+
+Bütün tablolar ve anlamlılık testleri: [`eval/results_clinical.md`](eval/results_clinical.md),
+[`eval/results_synth.md`](eval/results_synth.md), [`eval/analysis.md`](eval/analysis.md).
+
+## Arayüzden görüntüler
+
+<table>
+<tr>
+<td width="50%"><img src="report/figures/sekil_4.png" alt="Yöntem karşılaştırma ekranı"></td>
+<td width="50%"><img src="report/figures/sekil_5.png" alt="Cevap bulunamadı uyarısı"></td>
+</tr>
+<tr>
+<td><sub><b>Yöntem karşılaştırma:</b> beş yöntemin aynı soruya verdiği ilk sonuçlar yan yana; birden çok yöntemin bulduğu makaleler işaretlenir.</sub></td>
+<td><sub><b>Uyarı:</b> sonuçların hiçbiri soruya yeterince yakın değilse (alaka tahmini %65'in altında) kullanıcı uyarılır.</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>Soru bazında sonuçlar (ısı haritası)</b></summary>
+
+![Klinik soru testinde soru başına MRR@10](report/figures/sekil_7.png)
+
+Koyu renk, alakalı paragrafın ilk sıralarda geldiğini; en açık renk, ilk 10 sonuçta hiç alakalı paragraf olmadığını gösterir.
+</details>
+
+## Kurulum ve çalıştırma
+
+Gereksinimler: Python 3.11, ~16 GB RAM, ~15 GB boş disk. NVIDIA GPU önerilir (geliştirme: RTX 3050, 4 GB);
+GPU yoksa CPU'da da çalışır, ancak indeks üretimi uzun sürer. Paket sürümleri `requirements.txt` içinde sabittir.
 
 ```bash
+# 1) Ortam (Windows; Linux/macOS'ta .venv/Scripts yerine .venv/bin)
 python -m venv .venv
-# NVIDIA GPU varsa:
-.venv/Scripts/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
-# GPU yoksa:  .venv/Scripts/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+.venv/Scripts/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121   # GPU yoksa: .../whl/cpu
 .venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python src/download_models.py   # ~5,4 GB, models/ klasörüne
-.venv/Scripts/python src/make_fp16.py         # isteğe bağlı: GPU'da bellek kullanımını azaltan fp16 kopyalar
-```
+.venv/Scripts/python src/download_models.py   # modeller, ~5,4 GB
+.venv/Scripts/python src/make_fp16.py         # isteğe bağlı: GPU için fp16 kopyalar
 
-Linux/macOS'ta `.venv/Scripts/` yerine `.venv/bin/` kullanın.
-
-## Veri
-
-Veri, indeksler ve modeller boyut ve lisans nedeniyle depoda **yer almaz**; aşağıdaki betiklerle
-yeniden üretilir.
-
-- Kaynak: Europe PMC REST API. *Frontiers in Veterinary Science* (ISSN 2297-1769) ve
-  *BMC Veterinary Research* (ISSN 1746-6148) dergilerinin açık erişimli, tam metinli,
-  yalnızca **CC BY / CC0** lisanslı makaleleri. Her paragraf kaydı makalenin lisansını taşır.
-- Külliyat: 3.000 makale (en yeni 200 + en çok atıf alan 2.800) → 107.472 paragraf.
-  Atıf sayıları zamanla değiştiği için yeniden indirilen küme birkaç makale farklı olabilir;
-  projede kullanılan makalelerin listesi `eval/corpus_pmcids.tsv` dosyasındadır.
-- Tam metinler JATS XML olarak NCBI PMC'nin AWS Open Data kopyasından (`pmc-oa-opendata`),
-  olmazsa Europe PMC `fullTextXML` servisinden indirilir.
-- Telifli kaynaklar (ders kitapları, MSD Veterinary Manual) veri olarak kullanılmamıştır.
-
-## Çalıştırma
-
-```bash
-# 1) Veri
+# 2) Veri ve indeksler
 .venv/Scripts/python src/fetch_europepmc.py --max 200
 .venv/Scripts/python src/fetch_europepmc.py --max 3000 --sort "CITED desc"
 .venv/Scripts/python src/parse_jats.py
+.venv/Scripts/python src/build_index.py       # RTX 3050'de ~35 dk
 
-# 2) İndeksler: BM25 + bge-m3/FAISS (RTX 3050'de ~35 dk)
-.venv/Scripts/python src/build_index.py
-
-# 3) Komut satırından arama
+# 3) Arama
 .venv/Scripts/python src/search.py "kedilerde kronik böbrek hastalığında beslenme" --method hybrid
-
-# 4) Arayüz (http://127.0.0.1:8501)
-.venv/Scripts/streamlit run app.py --server.address 127.0.0.1
+.venv/Scripts/streamlit run app.py            # http://127.0.0.1:8501
 ```
 
-## Değerlendirme
+<details>
+<summary><b>Değerlendirmeyi yeniden çalıştırma</b></summary>
 
 ```bash
 .venv/Scripts/python src/evaluate.py run   --set synth
 .venv/Scripts/python src/evaluate.py score --set synth
 .venv/Scripts/python src/evaluate.py run   --set clinical
-.venv/Scripts/python src/evaluate.py pool  --set clinical   # 9 koşulun ilk 10 sonucu
+.venv/Scripts/python src/evaluate.py pool  --set clinical   # 9 çalıştırmanın ilk 10 sonucu
 .venv/Scripts/python src/evaluate.py batches                # eval/label/Cxx.txt (kör, karıştırılmış)
-#   etiketler eval/label/judgments.tsv dosyasındadır: qid <TAB> alakalı numaralar
-.venv/Scripts/python src/evaluate.py qrels                  # -> eval/qrels_clinical.tsv
+.venv/Scripts/python src/evaluate.py qrels                  # eval/label/judgments.tsv -> eval/qrels_clinical.tsv
 .venv/Scripts/python src/evaluate.py score --set clinical
 .venv/Scripts/python src/evaluate.py kappa --vet_file eval/ai_check.xlsx   # ikinci etiketleyiciyle uyum
 .venv/Scripts/python src/analyze.py                         # eval/analysis.md
-.venv/Scripts/python src/calibrate_confidence.py            # "cevap bulunamadı" uyarısının eşiği
+.venv/Scripts/python src/calibrate_confidence.py            # uyarı eşiği
 .venv/Scripts/python report/make_figures.py                 # rapor şekilleri
 ```
 
-- **Klinik soru testi** (`eval/queries_clinical.tsv`): 30 soru, TR + EN. Alaka paragraf düzeyinde,
-  havuzlama (pooling) ile etiketlendi: 1.247 çift (`eval/qrels_clinical.tsv`).
-  Metrikler: P@5, MRR@10, nDCG@10.
-- **Makale bulma testi** (`eval/queries_synth.tsv`): 60 soru; her biri rastgele seçilmiş bir makalenin
-  özetinden yazıldı. O makaleden paragraf gelirse isabet. Metrikler: MRR@10, Hit@1, Hit@10.
-- Anlamlılık: soru başına skorlarla eşleştirilmiş Wilcoxon testi, Holm düzeltmesi.
+- **Klinik soru testi** (`eval/queries_clinical.tsv`): 30 soru, Türkçe + İngilizce. Alaka paragraf düzeyinde
+  etiketlendi (1.247 çift, `eval/qrels_clinical.tsv`). Ölçütler: MRR@10, P@5, nDCG@10.
+- **Makale bulma testi** (`eval/queries_synth.tsv`): 60 soru; her biri rastgele seçilen bir makalenin özetinden
+  yazıldı, o makaleden paragraf gelirse isabet. Ölçütler: MRR@10, Hit@1, Hit@10.
+- Anlamlılık: eşleştirilmiş Wilcoxon testi, Holm düzeltmesi.
+</details>
 
-## Üretken yapay zekâ kullanımı
+## Veri
 
-Kod, test soruları, alaka etiketleri ve rapor taslağı Anthropic'in Claude modelleriyle
-hazırlanmıştır (Claude Code ortamında Claude Opus 5.5). Birincil alaka etiketleri Claude Opus 5.5,
-100 çiftlik kontrol örneklemi Claude Sonnet 5.5 tarafından bağımsız olarak verilmiştir
-(`eval/agreement_ai_check.md`). Planlanan veteriner hekim kontrolü yapılamamıştır.
-Ayrıntılar raporun 2.6. bölümündedir.
+Veri, indeksler ve modeller boyut ve lisans nedeniyle depoda **yer almaz**; yukarıdaki betiklerle yeniden üretilir.
 
-## Klasörler
+- **Kaynak:** Europe PMC REST API. *Frontiers in Veterinary Science* ve *BMC Veterinary Research* dergilerinin
+  açık erişimli, tam metinli, **CC BY / CC0** lisanslı makaleleri (en yeni 200 + en çok atıf alan 2.800).
+  Kullanılan makalelerin listesi: [`eval/corpus_pmcids.tsv`](eval/corpus_pmcids.tsv).
+- Tam metinler JATS XML olarak NCBI PMC'nin AWS açık veri kopyasından, olmazsa Europe PMC'den indirilir.
+- Telifli kaynaklar (ders kitapları, MSD Veterinary Manual) veri olarak kullanılmamıştır.
+
+## Üretken yapay zekâ kullanımı ve sınırlılıklar
+
+Projede üretken yapay zekâ araçları (Anthropic Claude) kodlama, test sorularının ve alaka etiketlerinin
+hazırlanması ve rapor yazımında kullanıldı; iş bölümü raporun 2.5. bölümündedir. Alaka etiketleri bir büyük
+dil modeliyle verildi ve 100 çiftlik örneklemde ikinci bir modelle kontrol edildi (uyum %95, kappa 0,90).
+Planlanan veteriner hekim kontrolü yapılamadı; sınırlılıklar raporun 3.3. bölümünde.
+
+<details>
+<summary><b>Klasör yapısı</b></summary>
 
 ```
-src/config.py                model adları, yolları, güven eşiği
+src/config.py                model adları, yolları, uyarı eşiği
 src/download_models.py       modelleri models/ klasörüne indirir
 src/make_fp16.py             GPU için fp16 model kopyaları
-src/fetch_europepmc.py       metadata + JATS XML indirme
+src/fetch_europepmc.py       künye bilgileri + JATS XML indirme
 src/parse_jats.py            XML → data/processed/paragraphs.jsonl
 src/build_index.py           BM25 + FAISS indeksleri
 src/search.py                ortak arama arayüzü: Searcher.search(query, method, k)
-src/evidence.py              kanıt düzeyi etiketi (MEDLINE yayın türü + başlık kuralları)
-src/evaluate.py              çalıştırma, havuzlama, metrikler, anlamlılık, kappa
+src/evidence.py              kanıt düzeyi etiketi
+src/evaluate.py              çalıştırma, havuzlama, ölçütler, anlamlılık, kappa
 src/analyze.py               ek analizler
-src/calibrate_confidence.py  "doğrudan cevap bulunamamış olabilir" eşiğinin seçimi
+src/calibrate_confidence.py  "cevap bulunamamış olabilir" eşiğinin seçimi
 app.py                       Streamlit arayüzü
 eval/                        soru setleri, etiketler, çalıştırmalar, sonuç tabloları
-report/                      sonuç raporu kaynağı, şekiller, Word çıktısı üreten betik
+report/                      sonuç raporunun kaynağı, şekiller, Word çıktısı üreten betik
 ```
+</details>
 
 ## Lisans ve atıf
 
-Külliyattaki metinler, kaynak makalelerin CC BY / CC0 lisanslarıyla kullanılmıştır; `eval/`
-altındaki etiketleme dosyalarında yer alan paragraf alıntıları da bu lisanslara tabidir ve her
-biri makale kimliğiyle (PMCID) kaynağına bağlanır. Kullanılan modeller: BAAI/bge-m3 (MIT),
-BAAI/bge-reranker-v2-m3 (Apache 2.0), Helsinki-NLP/opus-mt-tr-en ve opus-mt-tc-big-en-tr
-(CC BY 4.0).
+Külliyattaki metinler kaynak makalelerin CC BY / CC0 lisanslarıyla kullanılmıştır; `eval/` altındaki paragraf
+alıntıları da bu lisanslara tabidir ve her biri makale kimliğiyle (PMCID) kaynağına bağlanır. Kullanılan modeller:
+BAAI/bge-m3 (MIT), BAAI/bge-reranker-v2-m3 (Apache 2.0), Helsinki-NLP/opus-mt-tr-en ve opus-mt-tc-big-en-tr (CC BY 4.0).

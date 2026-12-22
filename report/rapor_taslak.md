@@ -12,6 +12,7 @@
 | PROJE YÜRÜTÜCÜSÜNÜN ADI | Hüseyin YARAR (232923051) |
 | DANIŞMANIN ADI | Dr. Öğretim Üyesi Özkan ASLAN |
 | PROJE BAŞLANGIÇ VE BİTİŞ TARİHLERİ | 6 Ekim 2026 – 22 Aralık 2026 |
+| PROJE DEPOSU (GITHUB) | https://github.com/huseyinyarar/vetlit |
 
 ## 1. GİRİŞ
 
@@ -24,6 +25,8 @@ Sistem soruya kendisi cevap yazmaz; kaynağı gösterir ve yorumu hekime bırak�
 Projenin bilimsel kısmı şu soruya cevap arar: **Türkçe bir soruyla İngilizce makalelerde arama yapmanın en iyi yolu hangisidir?** Bunun için beş farklı arama yöntemi aynı sorularla, hem Türkçe hem İngilizce olarak denendi ve başarıları ölçüldü. En önemli sonuç şudur: iki yaklaşımı birleştiren hibrit arama, Türkçe sorularda neredeyse İngilizce sorular kadar başarılı oldu.
 
 Proje veterinerlikle sınırlı tutuldu. Altyapı alandan bağımsızdır; veri kaynağı değiştirilerek başka bilim alanlarına da uyarlanabilir.
+
+Projenin kaynak kodu, kurulum ve çalıştırma adımları ile arayüzün ekran görüntüleri GitHub deposundadır: **https://github.com/huseyinyarar/vetlit**
 
 ### 1.2. Problem ve literatürdeki boşluk
 

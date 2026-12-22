@@ -8,7 +8,7 @@ const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle,
   AlignmentType, ShadingType, ImageRun, Footer, PageNumber, LevelFormat, HeadingLevel,
-  TableLayoutType, VerticalAlign, HeightRule, PageBorderDisplay, PageBorderOffsetFrom,
+  TableLayoutType, VerticalAlign, HeightRule, PageBorderDisplay, PageBorderOffsetFrom, ExternalHyperlink,
 } = require("docx");
 
 const SRC = process.argv[2] || path.join(__dirname, "rapor_taslak.md");
@@ -28,13 +28,21 @@ const borders = { top: border, bottom: border, left: border, right: border };
 // ---------------------------------------------------------------- satır içi biçim
 function runs(text, base = {}) {
   const out = [];
-  const re = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\{\{[^}]+\}\})/g;
+  const re = /(https?:\/\/[^\s)<>]+|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\{\{[^}]+\}\})/g;
   let last = 0, m;
   const push = (t, extra = {}) => { if (t) out.push(new TextRun({ text: t, font: FONT, ...base, ...extra })); };
+  const link = (url, extra = {}) => out.push(new ExternalHyperlink({ link: url,
+    children: [new TextRun({ text: url, font: FONT, ...base, ...extra, color: "0563C1", underline: {} })] }));
   while ((m = re.exec(text)) !== null) {
     push(text.slice(last, m.index));
     const tok = m[0];
-    if (tok.startsWith("**")) push(tok.slice(2, -2), { bold: true });
+    if (/^https?:/.test(tok)) {  // bağlantı: tıklanabilir, mavi ve altı çizili; sondaki noktalama bağlantıya girmez
+      const tail = (tok.match(/[.,;:]+$/) || [""])[0];
+      link(tok.slice(0, tok.length - tail.length));
+      push(tail);
+    }
+    else if (/^\*\*https?:/.test(tok)) link(tok.slice(2, -2), { bold: true });  // kalın bağlantı
+    else if (tok.startsWith("**")) push(tok.slice(2, -2), { bold: true });
     else if (tok.startsWith("{{")) push(tok, { highlight: "yellow", bold: true });
     else if (tok.startsWith("`")) push(tok.slice(1, -1), { font: "Consolas", size: (base.size || BODY) - 2 });
     else push(tok.slice(1, -1), { italics: true });
@@ -163,7 +171,8 @@ function coverPage(meta) {
     P([...runs(meta.owner, { size: 24 })], 60),
     P([B("Danışman")], 400),
     P([...runs(meta.advisor, { size: 24 })], 60),
-    P([B(meta.date || "Aralık 2026")], 1400),
+    ...(meta.repo ? [P([B("Proje Deposu (GitHub)")], 400), P([...runs(meta.repo, { size: 24 })], 60)] : []),
+    P([B(meta.date || "Aralık 2026")], 1000),
   ];
 }
 
@@ -224,6 +233,8 @@ function build(md) {
   if (owner) meta.owner = owner[1].trim();
   const adv = md.match(/\| DANIŞMANIN ADI \| (.+?) \|/);
   if (adv) meta.advisor = adv[1].trim();
+  const repo = md.match(/\| PROJE DEPOSU \(GITHUB\) \| (.+?) \|/);
+  if (repo) meta.repo = repo[1].trim();
   const uni = md.match(/<!--\s*UNIVERSITE:\s*(.+?)\s*-->/);
   if (uni) meta.uni = uni[1].trim();
 
