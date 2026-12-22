@@ -49,7 +49,7 @@ Bu sorular için iki hipotez (doğruluğu test edilecek önerme) kuruldu:
 - **H1:** Çok dilli anlam modeli kullanan yöntemlerde Türkçe ve İngilizce sorular arasında istatistiksel olarak anlamlı bir başarı farkı yoktur. Başka bir deyişle, Türkçe soran hekim İngilizce soran kadar iyi sonuç alır.
 - **H2:** Hibrit füzyon ile yeniden sıralamanın birlikte kullanıldığı yöntem, Türkçe sorularda diğer yöntemlerden anlamlı olarak daha başarılıdır.
 
-"İstatistiksel olarak anlamlı" ifadesinin ne anlama geldiği Bölüm 2.4'te açıklanmıştır.
+"İstatistiksel olarak anlamlı" ifadesinin ne anlama geldiği Bölüm 2.3'te açıklanmıştır.
 
 ### 1.4. Amaç ve hedefler
 
@@ -63,15 +63,15 @@ Projenin amacı, veteriner hekimlerin sorularına açık erişimli literatürden
 | Ö4 | Türkçe sorularda en iyi yöntemin başarısı | MRR@10 ≥ 0,70 (makale bulma testi) |
 | Ö5 | Hızlı çalışan bir arama arayüzü | Soru başına < 3 sn yanıt |
 
-*Tablo 1. Projenin ölçülebilir hedefleri. Test setleri ve MRR@10 ölçütü Bölüm 2.4'te açıklanmıştır.*
+*Tablo 1. Projenin ölçülebilir hedefleri. Test setleri ve MRR@10 ölçütü Bölüm 2.3'te açıklanmıştır.*
 
 ### 1.5. VetLit nasıl çalışır?
 
 Sistem dört katmandan oluşur (Şekil 1):
 
-1. **Veri:** Açık erişimli veteriner makaleleri indirilir ve paragraflara ayrılır (Bölüm 2.2).
+1. **Veri:** Açık erişimli veteriner makaleleri indirilir ve paragraflara ayrılır (Bölüm 2.1).
 2. **İndeks:** Paragraflar hızlı aranabilmeleri için iki biçimde saklanır: bir anahtar kelime indeksi (BM25) ve her paragrafın anlam vektörünü içeren bir vektör indeksi (FAISS). Bu hazırlık yalnızca bir kez yapılır.
-3. **Arama:** Beş arama yöntemi bu iki indeksi kullanır (Bölüm 2.3).
+3. **Arama:** Beş arama yöntemi bu iki indeksi kullanır (Bölüm 2.2).
 4. **Arayüz:** Kullanıcı soruyu web tabanlı bir arayüze (Streamlit) yazar ve sonuçları kaynak bilgileriyle görür.
 
 Türkçe bir sorunun sistemdeki yolu şöyledir: Soru önce makine çevirisiyle İngilizceye çevrilir ve anahtar kelime indeksinde aranır. Aynı soru, çeviri yapılmadan çok dilli modelle bir vektöre dönüştürülür ve anlamca en yakın paragraflar bulunur. İki sonuç listesi birleştirilir ve en üstteki paragraflar ekranda gösterilir. İngilizce sorularda bunlara bir yeniden sıralama adımı eklenir. Sistem sorunun dilini kendisi algılar ve o dilde en iyi sonucu veren yöntemi seçer (Bölüm 3.1).
@@ -87,29 +87,11 @@ Geri çekilmiş yayınlar işaretlenir. Sonuçların hiçbiri soruya yeterince y
 
 {{SEKIL_1: Sistem mimarisi}}
 
-*Şekil 1. VetLit sistem mimarisi. Gri oklar bir kez yapılan hazırlığı (makalelerin indirilmesi, paragraflara ayrılması, indekslerin kurulması), mavi oklar her soruda izlenen yolu gösterir. Kutulardaki kodlar, ilgili yöntemin sonucunun hangi adımdan alındığını belirtir (yöntem kodları için Tablo 5).*
+*Şekil 1. VetLit sistem mimarisi. Gri oklar bir kez yapılan hazırlığı (makalelerin indirilmesi, paragraflara ayrılması, indekslerin kurulması), mavi oklar her soruda izlenen yolu gösterir. Kutulardaki kodlar, ilgili yöntemin sonucunun hangi adımdan alındığını belirtir (yöntem kodları için Tablo 4).*
 
 ## 2. RAPOR DÖNEMLERİNDE YAPILAN ÇALIŞMALAR
 
-### 2.1. Çalışma takvimi
-
-Proje bireysel bir ders projesi olarak yürütüldü. Çalışma takvimi Tablo 2'de özetlenmiştir; uygulama aşamasının tarihleri proje dosyalarının kayıtlarından alınmıştır.
-
-| Tarih (2026) | Yapılan çalışma | Çıktı |
-|---|---|---|
-| 6 Ekim | Proje önerisinin hazırlanması | Proje önerisi |
-| Kasım | Hazırlık ve planlama: konu, yöntem ve veri kaynağı araştırması, test tasarımı | Proje planı |
-| 14 Aralık | Veri toplama ve paragraflara ayırma | 3.000 makale, 107.472 paragraf |
-| 14–16 Aralık | İndeksler ve beş arama yöntemi | Arama modülü |
-| 14–16 Aralık | Test soruları, etiketleme ve ölçüm | 90 soru, 1.247 etiketli çift |
-| 14–22 Aralık | Arayüz | Streamlit arayüzü |
-| 14–22 Aralık | Rapor ve GitHub deposu | Bu rapor |
-
-*Tablo 2. Çalışma takvimi.*
-
-Çalışmalarda üretken yapay zekâ araçlarının hangi işlerde kullanıldığı Bölüm 2.6'da açıklanmıştır.
-
-### 2.2. Veri: makaleler nereden alındı, nasıl işlendi, nerede saklanıyor?
+### 2.1. Veri: makaleler nereden alındı, nasıl işlendi, nerede saklanıyor?
 
 **Kaynak.** Makaleler, Avrupa'nın açık erişimli biyomedikal yayın arşivi Europe PMC'den (Rosonovski vd., 2024) alındı. Veri kaynağı olarak iki dergi seçildi: *Frontiers in Veterinary Science* ve *BMC Veterinary Research*. Bu iki dergi tamamen açık erişimlidir, veteriner hekimliğin hemen her alanında yayın yapar ve makalelerini yapılandırılmış XML biçiminde (JATS XML) sunar. Bu biçimde makalenin başlığı, bölümleri ve paragrafları ayrılmış olarak gelir. Böylece PDF dosyalarından metin çıkarırken karşılaşılan sorunlarla (iki sütunlu sayfa düzeni, sayfa başlıkları, metne karışan kaynakça) uğraşmak gerekmedi.
 
@@ -119,7 +101,7 @@ Proje bireysel bir ders projesi olarak yürütüldü. Çalışma takvimi Tablo 2
 
 **İndirme.** Tam metinler önce NCBI PMC'nin Amazon Web Services (AWS) üzerindeki resmi açık veri kopyasından indirildi; burada bulunamayan makaleler Europe PMC'nin tam metin servisinden alındı. Ön denemede Europe PMC servisi makale başına yaklaşık 20 saniye, AWS kopyası ise yaklaşık 2 saniye sürdü. 3.000 makalenin tamamı eksiksiz indirildi.
 
-**Paragraflara ayırma.** Her XML dosyasından özet ve ana metindeki paragraflar, ait oldukları bölüm başlığıyla (Giriş, Yöntem, Bulgular, Tartışma vb.) birlikte ayrı kayıtlar olarak çıkarıldı. Kaynakça, teşekkür, finansman, çıkar çatışması ve yazar katkıları gibi bölümler ile tablolar, şekiller ve formüller atıldı; metindeki atıf numaraları temizlendi. 40 kelimeden kısa paragraflar aynı bölümdeki bir sonraki paragrafla birleştirildi. 300 kelimeden uzun paragraflar cümle sınırından bölündü, çünkü anlam modeli bu projede hız ve bellek nedeniyle bir seferde en fazla 512 token (kelime parçası) okuyacak şekilde ayarlandı. Sonuçta 3.000 makaleden **107.472 paragraf** elde edildi; bir paragraf ortalama 133 kelimedir (Tablo 3).
+**Paragraflara ayırma.** Her XML dosyasından özet ve ana metindeki paragraflar, ait oldukları bölüm başlığıyla (Giriş, Yöntem, Bulgular, Tartışma vb.) birlikte ayrı kayıtlar olarak çıkarıldı. Kaynakça, teşekkür, finansman, çıkar çatışması ve yazar katkıları gibi bölümler ile tablolar, şekiller ve formüller atıldı; metindeki atıf numaraları temizlendi. 40 kelimeden kısa paragraflar aynı bölümdeki bir sonraki paragrafla birleştirildi. 300 kelimeden uzun paragraflar cümle sınırından bölündü, çünkü anlam modeli bu projede hız ve bellek nedeniyle bir seferde en fazla 512 token (kelime parçası) okuyacak şekilde ayarlandı. Sonuçta 3.000 makaleden **107.472 paragraf** elde edildi; bir paragraf ortalama 133 kelimedir (Tablo 2).
 
 | Makale bölümü | Paragraf sayısı | Hayvan türü | Makale sayısı |
 |---|---|---|---|
@@ -134,9 +116,9 @@ Proje bireysel bir ders projesi olarak yürütüldü. Çalışma takvimi Tablo 2
 | | | Balık | 80 |
 | | | Etiketsiz | 336 |
 
-*Tablo 3. Paragrafların makale bölümlerine, makalelerin hayvan türlerine göre dağılımı. Tür etiketi başlık, özet, anahtar kelime ve MeSH konu terimlerinden kurallarla çıkarıldı; bir makale birden fazla tür taşıyabilir.*
+*Tablo 2. Paragrafların makale bölümlerine, makalelerin hayvan türlerine göre dağılımı. Tür etiketi başlık, özet, anahtar kelime ve MeSH konu terimlerinden kurallarla çıkarıldı; bir makale birden fazla tür taşıyabilir.*
 
-**Veriler nerede saklanıyor?** Bütün veriler, sistemin çalıştığı bilgisayarda proje klasörünün içinde tutulur (Tablo 4). Bu dosyalar boyut ve lisans nedeniyle GitHub deposuna konmadı; depodaki betiklerle aynı kaynaklardan yeniden üretilebilir (Bölüm 4).
+**Veriler nerede saklanıyor?** Bütün veriler, sistemin çalıştığı bilgisayarda proje klasörünün içinde tutulur (Tablo 3). Bu dosyalar boyut ve lisans nedeniyle GitHub deposuna konmadı; depodaki betiklerle aynı kaynaklardan yeniden üretilebilir (Bölüm 4).
 
 | Ne saklanıyor? | Klasör / dosya | Boyut |
 |---|---|---|
@@ -145,13 +127,13 @@ Proje bireysel bir ders projesi olarak yürütüldü. Çalışma takvimi Tablo 2
 | Arama indeksleri (anahtar kelime indeksi ve vektör indeksi) | `indexes/` | 0,95 GB |
 | Yapay sinir ağı modelleri (anlam modeli, yeniden sıralama modeli, iki çeviri modeli ve ekran kartı için küçültülmüş kopyaları) | `models/` | 7,7 GB |
 
-*Tablo 4. Verilerin ve modellerin bilgisayarda saklandığı yerler ve boyutları.*
+*Tablo 3. Verilerin ve modellerin bilgisayarda saklandığı yerler ve boyutları.*
 
 **Boyutlar neden bu kadar farklı?** Metin çok az yer kaplar. 3.000 makale yaklaşık 14,3 milyon kelime içerir; bu, 300 sayfalık yaklaşık 140 kitaba denk gelir. Bu metin düz yazı olarak yaklaşık 94 MB tutar. XML dosyalarında başlık, bölüm ve biçim etiketleri de bulunduğu için toplam boyut 393 MB'a çıkar. Modeller ise metin değil, eğitim sırasında öğrenilmiş çok sayıda sayıdan (parametre) oluşur. Örneğin anlam modeli bge-m3 yaklaşık 568 milyon parametre içerir ve tek başına 2,3 GB yer kaplar. Bu yüzden modellerin toplam boyutu, makale koleksiyonunun boyutundan çok daha büyüktür. Vektör indeksi de her paragraf için 1.024 sayı sakladığından (107.472 × 1.024 sayı) yaklaşık 440 MB tutar.
 
-### 2.3. Arama yöntemleri ve seçilme nedenleri
+### 2.2. Arama yöntemleri ve seçilme nedenleri
 
-Bölüm 1.2'de anlatılan iki yaklaşım (soruyu çevirmek ve çok dilli anlam modeli), bunların birleşimleri ve bir başlangıç yöntemi için toplam beş yöntem kuruldu. Her paragraf, bağlam sağlaması için makalenin başlığıyla birlikte indekslendi. Her yöntemin nasıl çalıştığı ve neden seçildiği Tablo 5'te özetlenmiştir; tablodaki adlar raporun geri kalanında ve arayüzde de kullanılır.
+Bölüm 1.2'de anlatılan iki yaklaşım (soruyu çevirmek ve çok dilli anlam modeli), bunların birleşimleri ve bir başlangıç yöntemi için toplam beş yöntem kuruldu. Her paragraf, bağlam sağlaması için makalenin başlığıyla birlikte indekslendi. Her yöntemin nasıl çalıştığı ve neden seçildiği Tablo 4'te özetlenmiştir; tablodaki adlar raporun geri kalanında ve arayüzde de kullanılır.
 
 **Neden yerel ve açık kaynaklı modeller?** Proje önerisindeki ilke gereği sistem cevap üretmez; bu yüzden metin üreten büyük dil modelleri (sohbet modelleri) sisteme dahil edilmedi. Sistemde kullanılan dört modelin tamamı açık kaynaklıdır ve proje yürütücüsünün dizüstü bilgisayarında (NVIDIA RTX 3050, 4 GB ekran belleği) çalışır. Böylece ücretli bir servise gerek kalmaz, sorular bilgisayarın dışına çıkmaz ve sonuçlar başkaları tarafından tekrarlanabilir. Modeller ekran kartının belleğine sığması için yarım duyarlıkla (fp16) çalıştırıldı.
 
@@ -165,9 +147,9 @@ Bölüm 1.2'de anlatılan iki yaklaşım (soruyu çevirmek ve çok dilli anlam m
 | Hibrit füzyon `hybrid` | Çeviri + BM25 ile çok dilli embedding'in sonuç listeleri birleştirilir. Her paragrafın puanı iki listedeki sırasından hesaplanır: puan = Σ 1 / (60 + sıra). | İki yöntem farklı türde hatalar yapar; birinin kaçırdığını diğeri bulabilir. Sıraya dayalı birleştirme, iki yöntemin farklı ölçekteki puanlarını ayarlamayı gerektirmez ve tek yöntemlerden daha iyi sonuç verdiği gösterilmiştir (Cormack vd., 2009). |
 | Hibrit + yeniden sıralama `hybrid_rr` | Hibrit listenin ilk 50 adayı, soruyu ve paragrafı birlikte okuyan bge-reranker-v2-m3 modeliyle yeniden puanlanır. | Daha isabetlidir ama yavaştır; bu yüzden 107.472 paragrafın hepsi yerine yalnızca ilk 50 aday puanlanır. bge-m3 ile aynı ailedendir, çok dillidir ve açık lisanslıdır. |
 
-*Tablo 5. Karşılaştırılan beş arama yöntemi.*
+*Tablo 4. Karşılaştırılan beş arama yöntemi.*
 
-### 2.4. Sistem nasıl test edildi?
+### 2.3. Sistem nasıl test edildi?
 
 Bir arama yönteminin ne kadar iyi olduğunu ölçmek için doğru cevabı bilinen sorulara ihtiyaç vardır. Bu projede iki ayrı soru seti hazırlandı (Ek-2 ve Ek-3). Her soru hem Türkçe hem İngilizce yazıldı ve her yöntemle iki dilde ayrı ayrı çalıştırıldı. Çeviri + BM25 yalnızca Türkçe sorular için anlamlı olduğundan toplam 9 "yöntem × dil" çalıştırması yapıldı.
 
@@ -175,7 +157,7 @@ Bir arama yönteminin ne kadar iyi olduğunu ölçmek için doğru cevabı bilin
 
 **Klinik soru testi (30 soru).** Dahiliye, ortopedi, solunum, farmakoloji ve enfeksiyon konularında, klinikte sorulabilecek türden 30 soru hazırlandı (ör. "Köpeklerde parvovirus enfeksiyonunun tedavisi"). Bu soruların tek bir doğru makalesi yoktur; birçok makalede alakalı paragraf bulunabilir. Bu yüzden yöntemlerin getirdiği paragraflar tek tek "alakalı" ya da "alakasız" olarak işaretlendi. Her soru için 9 çalıştırmanın ilk 10 sonucu birleştirildi (havuzlama; Sanderson, 2010) ve toplam 1.247 soru–paragraf çifti etiketlendi.
 
-**Etiketleme nasıl yapıldı?** Etiketlemeden önce her klinik soru için alakanın sınırlarını çizen kısa bir kapsam tanımı yazıldı. Örneğin C01 sorusunda kronik böbrek hastalığı olan kedilerde diyetin etkileri alakalı; başka türlerde böbrek hastalığı ya da diyetle ilgisi olmayan paragraflar alakasız sayıldı. Etiketler bu tanımlara ve yazılı bir kılavuza (Ek-1) göre bir büyük dil modeli (Claude Opus 5.5) tarafından verildi. Etiketleme sırasında paragraflar karıştırıldı ve hangi paragrafı hangi yöntemin getirdiği gizlendi; böylece bir yöntemin kayırılması önlendi. Büyük dil modellerinin alaka etiketlemede insanlara yakın sonuçlar verebildiği, ancak denetim gerektirdiği bilinmektedir (Faggioli vd., 2023; Thomas vd., 2024). Bu nedenle etiketlerden seçilen 100 çiftlik bir örneklemin bir veteriner hekim tarafından kontrol edilmesi planlandı. Bu kontrol yapılamadığı için (Bölüm 2.5) aynı 100 çift, ilk etiketleri görmeyen ikinci bir modele (Claude Sonnet 5.5) bağımsız olarak etiketletildi. İki etiketleyicinin uyumu Cohen'in kappa katsayısıyla ölçüldü (Cohen, 1960). Kappa, şans eseri ortaya çıkan uyuşmayı ayıklayarak uyumu ölçer; 0,81–1,00 arası "neredeyse tam uyum" olarak yorumlanır (Landis ve Koch, 1977).
+**Etiketleme nasıl yapıldı?** Etiketlemeden önce her klinik soru için alakanın sınırlarını çizen kısa bir kapsam tanımı yazıldı. Örneğin C01 sorusunda kronik böbrek hastalığı olan kedilerde diyetin etkileri alakalı; başka türlerde böbrek hastalığı ya da diyetle ilgisi olmayan paragraflar alakasız sayıldı. Etiketler bu tanımlara ve yazılı bir kılavuza (Ek-1) göre bir büyük dil modeli (Claude Opus 5.5) tarafından verildi. Etiketleme sırasında paragraflar karıştırıldı ve hangi paragrafı hangi yöntemin getirdiği gizlendi; böylece bir yöntemin kayırılması önlendi. Büyük dil modellerinin alaka etiketlemede insanlara yakın sonuçlar verebildiği, ancak denetim gerektirdiği bilinmektedir (Faggioli vd., 2023; Thomas vd., 2024). Bu nedenle etiketlerden seçilen 100 çiftlik bir örneklemin bir veteriner hekim tarafından kontrol edilmesi planlandı. Bu kontrol yapılamadığı için (Bölüm 2.4) aynı 100 çift, ilk etiketleri görmeyen ikinci bir modele (Claude Sonnet 5.5) bağımsız olarak etiketletildi. İki etiketleyicinin uyumu Cohen'in kappa katsayısıyla ölçüldü (Cohen, 1960). Kappa, şans eseri ortaya çıkan uyuşmayı ayıklayarak uyumu ölçer; 0,81–1,00 arası "neredeyse tam uyum" olarak yorumlanır (Landis ve Koch, 1977).
 
 **Başarı nasıl ölçüldü?** Projenin ana ölçütü **MRR@10**'dur. Bu ölçüt ilk doğru sonucun kaçıncı sırada geldiğine bakar: doğru sonuç 1. sıradaysa soru 1 puan, 2. sıradaysa 1/2, 3. sıradaysa 1/3 puan alır; ilk 10 sonuçta doğru sonuç yoksa 0 puan alır. Bütün soruların ortalaması alınır. En iyi değer 1'dir; değer düştükçe doğru sonuçlar listede daha aşağıda kalır ya da hiç bulunamaz. Diğer ölçütler şunlardır:
 
@@ -185,7 +167,7 @@ Bir arama yönteminin ne kadar iyi olduğunu ölçmek için doğru cevabı bilin
 
 **Farklar şans eseri olabilir mi?** 30 ya da 60 soruyla yapılan bir ölçümde iki yöntem arasında görülen küçük bir fark, yalnızca hangi soruların seçildiğine bağlı olarak da ortaya çıkabilir. Bunu kontrol etmek için iki yöntemin aynı sorulardaki puanları Wilcoxon işaretli sıra testiyle (Wilcoxon, 1945) karşılaştırıldı. Testin sonucu bir **p değeridir**. p değeri, iki yöntem aslında eşit olsaydı bu büyüklükte bir farkın yalnızca şans eseri görülme olasılığıdır. p değeri 0,05'ten küçükse fark **istatistiksel olarak anlamlı** sayılır, yani büyük olasılıkla gerçektir. Büyükse farka "anlamlı değil" denir. Bu ifade, yöntemlerin eşit olduğu ya da modelde bir sorun bulunduğu anlamına gelmez; yalnızca **bu kadar soruyla farkın gerçek olduğu kanıtlanamadı** demektir. Çok sayıda karşılaştırma yapıldığında bazı farklar tesadüfen anlamlı görünebilir; bu yüzden p değerleri Holm düzeltmesiyle sıkılaştırıldı (Holm, 1979).
 
-### 2.5. Karşılaşılan sorunlar ve uygulanan çözümler
+### 2.4. Karşılaşılan sorunlar ve uygulanan çözümler
 
 | Sorun | Çözüm |
 |---|---|
@@ -194,16 +176,16 @@ Bir arama yönteminin ne kadar iyi olduğunu ölçmek için doğru cevabı bilin
 | Kullanılan PyTorch sürümü bir güvenlik açığı (CVE-2025-32434) nedeniyle eski biçimdeki model dosyalarını yüklemiyordu. | Modellerin güvenli biçimdeki (safetensors) resmi kopyaları kullanıldı. |
 | Arayüz açılırken bilgisayar belleği (16 GB) yetmedi. | Modellerin yarım duyarlıklı (fp16) kopyaları oluşturuldu ve arayüz bunları kullanacak şekilde düzenlendi; sonuçlar değişmedi. |
 
-*Tablo 6. Uygulama sırasında karşılaşılan teknik sorunlar ve çözümleri.*
+*Tablo 5. Uygulama sırasında karşılaşılan teknik sorunlar ve çözümleri.*
 
 **Planlanıp yapılamayanlar.**
 
 - **PDF veri seti:** Bir arkadaştan yaklaşık 15 GB'lık PDF makale seti alınması planlanmıştı. Set proje süresi içinde gelmediği için proje Europe PMC verisiyle tamamlandı ve PDF işleme adımları (taranmış PDF'lerin ayıklanması, PDF'den paragraf çıkarma) yazılmadı. Sistemin bütün adımları aynı paragraf kayıt biçimiyle çalıştığından, PDF'den paragraf çıkaran bir adım eklenirse geri kalanı değiştirmeden kullanılabilir.
 - **Veteriner hekim katkısı:** Test sorularının bir veteriner hekimden alınması ve etiketlerin bir veteriner hekim tarafından kontrol edilmesi planlanmıştı. Kontrol için 100 çiftlik bir dosya ve daha kısa sürede doldurulabilmesi için 40 çiftlik bir sürümü hazırlandı. Ancak katkı vermesi planlanan veteriner hekim proje takvimi içinde müsait olamadığı için bu adımlar gerçekleştirilemedi. Bunun yerine sorular ders kitaplarının konu başlıklarından yola çıkılarak büyük dil modeliyle hazırlandı, etiketler ise bağımsız ikinci bir modelle kontrol edildi. Uzman kontrolü, hazırlanan dosyalarla projenin devamında yapılabilir.
 
-### 2.6. Üretken yapay zekâ araçlarının kullanımı
+### 2.5. Üretken yapay zekâ araçlarının kullanımı
 
-Projenin konusu, amacı, kapsamı ve "cevap üretmeyen, kaynağı gösteren sistem" ilkesi, proje yürütücüsünün 6 Ekim 2026'da derse sunduğu proje önerisinde belirlendi. Uygulama aşamasında Anthropic firmasının Claude modelleri bir geliştirme aracı olarak kullanıldı: planlama claude.ai üzerinde, kodlama ve analiz Claude Code ortamında (Claude Opus 5.5 modeliyle) yapıldı. Tablo 7, işlerin proje yürütücüsü ile yapay zekâ aracı arasında nasıl paylaşıldığını gösterir.
+Projenin konusu, amacı, kapsamı ve "cevap üretmeyen, kaynağı gösteren sistem" ilkesi, proje yürütücüsünün 6 Ekim 2026'da derse sunduğu proje önerisinde belirlendi. Uygulama aşamasında Anthropic firmasının Claude modelleri bir geliştirme aracı olarak kullanıldı: planlama claude.ai üzerinde, kodlama ve analiz Claude Code ortamında (Claude Opus 5.5 modeliyle) yapıldı. Tablo 6, işlerin proje yürütücüsü ile yapay zekâ aracı arasında nasıl paylaşıldığını gösterir.
 
 | İş | Proje yürütücüsü | Yapay zekâ aracı (Claude) |
 |---|---|---|
@@ -212,10 +194,10 @@ Projenin konusu, amacı, kapsamı ve "cevap üretmeyen, kaynağı gösteren sist
 | Kodlama | Geliştirme ortamının sağlanması; kodun kendi bilgisayarında ve kendi gözetiminde çalıştırılması; karşılaşılan hataların bildirilmesi | Veri toplama, indeksleme, arama, değerlendirme ve arayüz kodunun yazılması |
 | Test soruları | Başvuru kaynaklarının (ders kitapları) toplanması | 30 klinik ve 60 makale bulma sorusunun ve kapsam tanımlarının yazılması |
 | Alaka etiketleme | Etiketleme planının onaylanması | 1.247 çiftin etiketlenmesi (Claude Opus 5.5) ve 100 çiftin bağımsız kontrolü (Claude Sonnet 5.5) |
-| Arayüz | Arayüzün farklı sorularla denenmesi; eklenecek özelliklerin seçilmesi (ör. çevirinin İngilizce asıl metinle birlikte gösterilmesi); denemede kullanılan bir sorunun örnek olarak rapora eklenmesi (Tablo 12) | Özelliklerin kodlanması |
+| Arayüz | Arayüzün farklı sorularla denenmesi; eklenecek özelliklerin seçilmesi (ör. çevirinin İngilizce asıl metinle birlikte gösterilmesi); denemede kullanılan bir sorunun örnek olarak rapora eklenmesi (Tablo 11) | Özelliklerin kodlanması |
 | Analiz ve rapor | Raporun gözden geçirilmesi ve yönlendirilmesi (kapsam, takvim, anlatım) | Hata analizinin, tabloların, şekillerin ve rapor taslağının hazırlanması |
 
-*Tablo 7. Proje yürütücüsü ile üretken yapay zekâ aracı arasındaki iş bölümü.*
+*Tablo 6. Proje yürütücüsü ile üretken yapay zekâ aracı arasındaki iş bölümü.*
 
 Rapordaki bütün sayısal sonuçlar, depodaki betiklerin ürettiği çıktı dosyalarından (`eval/` klasörü) alınmıştır.
 
@@ -230,9 +212,9 @@ Rapordaki bütün sayısal sonuçlar, depodaki betiklerin ürettiği çıktı do
 3. Genel amaçlı çeviri modeli veteriner terimlerinde sık hata yaptı (30 klinik sorunun 13'ünde). Çeviriye dayanan yöntemin geride kalmasının ana nedeni bu hatalardır.
 4. Yeniden sıralama İngilizce sorularda en iyi sonucu verdi (0,848), Türkçe sorularda ise başarıyı düşürdü (0,572). Bu yüzden arayüz Türkçe sorularda hibrit füzyonu, İngilizce sorularda hibrit + yeniden sıralamayı kullanır.
 
-**Makale koleksiyonu ve sistem (Ö1, Ö2).** 3.000 makaleden, her paragrafı kaynak ve lisans bilgisiyle izlenebilen 107.472 paragraflık bir koleksiyon oluşturuldu (Tablo 3). Anahtar kelime indeksi 26 saniyede, vektör indeksi yaklaşık 32 dakikada kuruldu. Beş yöntemin tamamı Türkçe ve İngilizce sorularla çalışıyor.
+**Makale koleksiyonu ve sistem (Ö1, Ö2).** 3.000 makaleden, her paragrafı kaynak ve lisans bilgisiyle izlenebilen 107.472 paragraflık bir koleksiyon oluşturuldu (Tablo 2). Anahtar kelime indeksi 26 saniyede, vektör indeksi yaklaşık 32 dakikada kuruldu. Beş yöntemin tamamı Türkçe ve İngilizce sorularla çalışıyor.
 
-**Makale bulma testi (Ö4).** Tablo 8, 60 soruluk makale bulma testinin sonuçlarını gösterir.
+**Makale bulma testi (Ö4).** Tablo 7, 60 soruluk makale bulma testinin sonuçlarını gösterir.
 
 | Yöntem | Soru dili | MRR@10 | Hit@1 | Hit@10 |
 |---|---|---|---|---|
@@ -246,13 +228,13 @@ Rapordaki bütün sayısal sonuçlar, depodaki betiklerin ürettiği çıktı do
 | Hibrit füzyon | EN | 0,945 | 0,917 | 0,983 |
 | Hibrit + yeniden sıralama | EN | **0,957** | **0,933** | **1,000** |
 
-*Tablo 8. Makale bulma testinde (60 soru) yöntem ve soru diline göre sonuçlar. Her dilde en yüksek değer kalın yazılmıştır. Hit@1: doğru makalenin ilk sırada geldiği soruların oranı; Hit@10: ilk 10 sonuç içinde geldiği soruların oranı.*
+*Tablo 7. Makale bulma testinde (60 soru) yöntem ve soru diline göre sonuçlar. Her dilde en yüksek değer kalın yazılmıştır. Hit@1: doğru makalenin ilk sırada geldiği soruların oranı; Hit@10: ilk 10 sonuç içinde geldiği soruların oranı.*
 
 Türkçe sorularda en başarılı yöntem hibrit füzyon oldu (MRR@10 = 0,941). Türkçe soruların %92'sinde doğru makale ilk sırada geldi ve Ö4 hedefi (≥ 0,70) aşıldı. Çevirisiz BM25 Türkçe sorularda 0,141'de kaldı: Türkçe soru, İngilizce metinle ancak iki dilde aynı yazılan kelimeler (kısaltmalar, ilaç ve etken adları) üzerinden eşleşebildi. Soruyu çevirmek bu değeri 0,760'a, çok dilli embedding ise çeviri yapmadan 0,893'e çıkardı. Bu iki yöntem arasındaki fark istatistiksel olarak anlamlı değildir (p = 0,073); yani 60 soruyla çok dilli embedding'in daha iyi olduğu kanıtlanamadı. Hibrit füzyon ise çeviri + BM25'ten anlamlı olarak daha başarılıdır (p = 0,0012).
 
 İngilizce sorularda dört yöntem 0,927–0,957 aralığında, birbirine çok yakın sonuç verdi ve aralarındaki farkların hiçbiri anlamlı değildir. Bunun nedeni soruların makale özetlerinden yazılmış olmasıdır: İngilizce soru makaleyle aynı kelimeleri içerdiği için en basit anahtar kelime araması bile neredeyse her soruyu doğru cevapladı.
 
-**Klinik soru testi.** Tablo 9, klinik soru testinin sonuçlarını gösterir.
+**Klinik soru testi.** Tablo 8, klinik soru testinin sonuçlarını gösterir.
 
 | Yöntem | Soru dili | MRR@10 | P@5 | nDCG@10 |
 |---|---|---|---|---|
@@ -266,7 +248,7 @@ Türkçe sorularda en başarılı yöntem hibrit füzyon oldu (MRR@10 = 0,941). 
 | Hibrit füzyon | EN | 0,748 | 0,567 | 0,622 |
 | Hibrit + yeniden sıralama | EN | **0,848** | **0,667** | **0,723** |
 
-*Tablo 9. Klinik soru testinde (30 soru) yöntem ve soru diline göre sonuçlar. Her dilde en yüksek değer kalın yazılmıştır. Değerler 1.247 etiketli soru–paragraf çiftinden hesaplanmıştır; her çalıştırmanın ilk 10 sonucunun tamamı etiketlidir.*
+*Tablo 8. Klinik soru testinde (30 soru) yöntem ve soru diline göre sonuçlar. Her dilde en yüksek değer kalın yazılmıştır. Değerler 1.247 etiketli soru–paragraf çiftinden hesaplanmıştır; her çalıştırmanın ilk 10 sonucunun tamamı etiketlidir.*
 
 Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorulardır ve makalelerle aynı kelimeleri paylaşmaz. Türkçe sorularda yine en başarılı yöntem hibrit füzyondur (MRR@10 = 0,723). İngilizce sorularda ise yeniden sıralama belirgin bir kazanç sağladı ve hibrit + yeniden sıralama bütün çalıştırmaların en iyisi oldu (0,848; ilk 5 sonucun ortalama %67'si alakalı). Aynı yeniden sıralama modeli Türkçe sorularda hibrit füzyonun gerisinde kaldı (0,572'ye karşı 0,723; p = 0,062). Hibrit füzyona göre yeniden sıralama İngilizcede 7 soruyu iyileştirip 2 soruyu kötüleştirdi; Türkçede ise 3 soruyu iyileştirip 10 soruyu kötüleştirdi.
 
@@ -280,7 +262,7 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 
 *Şekil 2. İki testte yöntem ve soru diline göre MRR@10. Mavi çubuklar Türkçe, turuncu çubuklar İngilizce soruları gösterir. Çeviri + BM25 yalnızca Türkçe sorularla çalıştırılmıştır.*
 
-**Makine çevirisinin hataları.** Çeviri modeli çoğu soruda anlaşılır bir İngilizce üretti, ancak veteriner terimlerinde belirgin hatalar yaptı (Tablo 10). 30 klinik sorunun 7'sinde anahtar terim anlamı değiştirecek biçimde yanlış çevrildi (ör. "topallık" yerine "clumsy", "şap" yerine "smack disease"). 6 soruda ise terim yanlış yazıldı ya da sorudan bir kelime düştü (ör. "mixomatous", "Braksephalic", "NSAI"; osteoartrit sorusunda "ağrı" kelimesi düştü). Yanlış yazılan bir terim, anahtar kelime indeksindeki doğru yazımla eşleşemez. Sonuç açıktır: çevirisi doğru olan 17 soruda çeviri + BM25, İngilizce soruyla yapılan BM25 kadar başarılıdır (0,631'e karşı 0,639); hatalı çevrilen 13 soruda ise çok geride kalır (0,342'ye karşı 0,726). Yani çeviriye dayanan yöntemin geride kalmasının nedeni neredeyse tamamen bu terim hatalarıdır. Bu terimler ("şap", "topallık", "kanatlı", "sağkalım") çok dilli modeller için de zor görünüyor: anlamı bozulan 7 soruda Türkçe soruyu doğrudan kullanan çok dilli embedding de İngilizce sorunun gerisinde kaldı (0,475'e karşı 0,655).
+**Makine çevirisinin hataları.** Çeviri modeli çoğu soruda anlaşılır bir İngilizce üretti, ancak veteriner terimlerinde belirgin hatalar yaptı (Tablo 9). 30 klinik sorunun 7'sinde anahtar terim anlamı değiştirecek biçimde yanlış çevrildi (ör. "topallık" yerine "clumsy", "şap" yerine "smack disease"). 6 soruda ise terim yanlış yazıldı ya da sorudan bir kelime düştü (ör. "mixomatous", "Braksephalic", "NSAI"; osteoartrit sorusunda "ağrı" kelimesi düştü). Yanlış yazılan bir terim, anahtar kelime indeksindeki doğru yazımla eşleşemez. Sonuç açıktır: çevirisi doğru olan 17 soruda çeviri + BM25, İngilizce soruyla yapılan BM25 kadar başarılıdır (0,631'e karşı 0,639); hatalı çevrilen 13 soruda ise çok geride kalır (0,342'ye karşı 0,726). Yani çeviriye dayanan yöntemin geride kalmasının nedeni neredeyse tamamen bu terim hatalarıdır. Bu terimler ("şap", "topallık", "kanatlı", "sağkalım") çok dilli modeller için de zor görünüyor: anlamı bozulan 7 soruda Türkçe soruyu doğrudan kullanan çok dilli embedding de İngilizce sorunun gerisinde kaldı (0,475'e karşı 0,655).
 
 | Türkçe soru | Makine çevirisi | Sorun |
 |---|---|---|
@@ -293,7 +275,7 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 | Domuzlarda Afrika domuz vebası bulaşma yolları | Ways for pigs to infect African swine. | "veba" (fever) düşmüş, anlam değişmiş |
 | Çin'deki domuz sirkovirüsü genotiplerinin yıllar içindeki değişimi | The change in the genotypes of the pig ring in China over the years. | "sirkovirüs" (circovirus) yerine "ring" |
 
-*Tablo 10. Makine çevirisi (opus-mt-tr-en) hatalarından örnekler. Son satır makale bulma testinden, diğerleri klinik soru testinden alınmıştır.*
+*Tablo 9. Makine çevirisi (opus-mt-tr-en) hatalarından örnekler. Son satır makale bulma testinden, diğerleri klinik soru testinden alınmıştır.*
 
 **Etiketlerin güvenilirliği.** Klinik soru testinde etiketlenen 1.247 soru–paragraf çiftinin 364'ü (%29,2) alakalı bulundu (soru başına ortalama 12,1). İlk etiketlerden seçilen 100 çiftlik örneklemde (50 alakalı, 50 alakasız; 29 soru) iki etiketleyici %95 oranında aynı kararı verdi; Cohen'in kappa katsayısı 0,90'dır (neredeyse tam uyum). Uyuşmayan 5 çiftin hepsinde ilk etiket "alakalı", ikinci etiket "alakasız"dır; yani ilk etiketler sınırda kalan paragraflarda biraz daha kapsayıcıdır. İki etiketleyici aynı model ailesinden olduğu için bu yüksek uyum, ikisinin ortak yanılgılarını dışlamaz (Bölüm 3.3).
 
@@ -307,13 +289,13 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 
 {{SEKIL_4: Yöntem karşılaştırma ekranı}}
 
-*Şekil 4. Yöntem karşılaştırma ekranı: beş yöntemin aynı soruya verdiği ilk 3 sonuç yan yana gösterilir (Tablo 12'deki soru). "3/5 yöntem" işareti, makalenin beş yöntemden üçünün ilk 5 sonucunda yer aldığını gösterir. Yöntemlerin bu sorudaki farkları Bölüm 3.2'de açıklanmıştır.*
+*Şekil 4. Yöntem karşılaştırma ekranı: beş yöntemin aynı soruya verdiği ilk 3 sonuç yan yana gösterilir (Tablo 11'deki soru). "3/5 yöntem" işareti, makalenin beş yöntemden üçünün ilk 5 sonucunda yer aldığını gösterir. Yöntemlerin bu sorudaki farkları Bölüm 3.2'de açıklanmıştır.*
 
 {{SEKIL_5: Cevap bulunamadı uyarısı}}
 
 *Şekil 5. "Doğrudan cevap bulunamamış olabilir" uyarısı (klinik soru testi, C01 sorusu). Gösterilen sonuçların en yüksek alaka tahmini (%41) eşiğin (%65) altında kaldığı için kullanıcı uyarılır; ilk sonuç soruyla yalnızca dolaylı olarak ilgili bir derlemedir.*
 
-**Hedeflerin gerçekleşme durumu.** Tablo 11, Bölüm 1.4'teki hedeflerin gerçekleşme durumunu özetler.
+**Hedeflerin gerçekleşme durumu.** Tablo 10, Bölüm 1.4'teki hedeflerin gerçekleşme durumunu özetler.
 
 | Kod | Ölçüt | Gerçekleşen | Durum |
 |---|---|---|---|
@@ -323,7 +305,7 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 | Ö4 | Türkçede en iyi MRR@10 ≥ 0,70 (makale bulma testi) | 0,941 (hibrit füzyon); klinik soru testinde 0,723 | Sağlandı |
 | Ö5 | Soru başına < 3 sn | En yavaş yöntemde ortalama 1,17 sn, en uzun 1,45 sn | Sağlandı |
 
-*Tablo 11. Proje hedeflerinin gerçekleşme durumu.*
+*Tablo 10. Proje hedeflerinin gerçekleşme durumu.*
 
 ### 3.2. Tartışma
 
@@ -339,7 +321,7 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 
 *Şekil 6. (a) Yeniden sıralama modelinin, klinik soru testindeki 1.247 etiketli soru–paragraf çiftinde alakalı ve alakasız paragrafları ayırma gücü (ROC eğrisi). Aynı paragraflar Türkçe soru, Türkçe sorunun makine çevirisi ve İngilizce soruyla puanlanmıştır; eğri sol üst köşeye ne kadar yakınsa ayırma o kadar iyidir. (b) Arayüzdeki "doğrudan cevap bulunamamış olabilir" uyarısı: her nokta bir soru–dil durumudur. Yatay eksen, varsayılan ayarda gösterilen ilk 5 sonucun en yüksek alaka tahminidir (Türkçe sorular makine çevirisiyle puanlanır). Kesikli çizginin solunda kalan durumlarda uyarı verilir.*
 
-**Örnek bir soru.** Yukarıdaki durumların hepsi, test setlerinde yer almayan ve arayüz denemesinde sorulan tek bir soruda görülüyor: "Süt ineklerinde topallık görülme sıklığını artıran başlıca barınak ve yönetim risk faktörleri nelerdir?" (Tablo 12; bu sorudaki alaka değerlendirmesi açıklama amaçlıdır ve ölçümlere katılmamıştır). Çevirisiz BM25'in ilk sonucu, Türkçe "ve" bağlacının bir kanatlı beslenme makalesindeki "VE" kısaltmasıyla eşleşmesinden geldi; Türkçe soru İngilizce metinle ancak bu tür tesadüfi ortak harf dizileri üzerinden eşleşebiliyor. Çok dilli embedding sorunun genel kalıbını ("süt sığırcılığında risk faktörleri") yakaladı, ancak "topallık" kavramını kaçırarak toksoplazma, kuş gribi ve karaciğer kelebeği çalışmaları getirdi. Bu soruda "topallık" doğru çevrildiği için ("lameness") çeviri + BM25 iki temel çalışmayı ilk iki sıraya yerleştirdi, hibrit füzyon da bu iki çalışmayı en üstte korudu. Yeniden sıralama aynı iki makaleden soruya daha doğrudan cevap veren paragrafları seçti, ancak sonraki sıralarda alakasız sonuçlar getirdi.
+**Örnek bir soru.** Yukarıdaki durumların hepsi, test setlerinde yer almayan ve arayüz denemesinde sorulan tek bir soruda görülüyor: "Süt ineklerinde topallık görülme sıklığını artıran başlıca barınak ve yönetim risk faktörleri nelerdir?" (Tablo 11; bu sorudaki alaka değerlendirmesi açıklama amaçlıdır ve ölçümlere katılmamıştır). Çevirisiz BM25'in ilk sonucu, Türkçe "ve" bağlacının bir kanatlı beslenme makalesindeki "VE" kısaltmasıyla eşleşmesinden geldi; Türkçe soru İngilizce metinle ancak bu tür tesadüfi ortak harf dizileri üzerinden eşleşebiliyor. Çok dilli embedding sorunun genel kalıbını ("süt sığırcılığında risk faktörleri") yakaladı, ancak "topallık" kavramını kaçırarak toksoplazma, kuş gribi ve karaciğer kelebeği çalışmaları getirdi. Bu soruda "topallık" doğru çevrildiği için ("lameness") çeviri + BM25 iki temel çalışmayı ilk iki sıraya yerleştirdi, hibrit füzyon da bu iki çalışmayı en üstte korudu. Yeniden sıralama aynı iki makaleden soruya daha doğrudan cevap veren paragrafları seçti, ancak sonraki sıralarda alakasız sonuçlar getirdi.
 
 | Yöntem (Türkçe soru) | İlk 5'te alakalı | İlk sıradaki sonuç |
 |---|---|---|
@@ -349,7 +331,7 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 | Hibrit füzyon | 3 | Süt ineklerinde topallık risk faktörleri (sistematik derleme) |
 | Hibrit + yeniden sıralama | 2 | Aynı derlemede doğum sayısının topallık riskine etkisi |
 
-*Tablo 12. Test setleri dışındaki örnek bir Türkçe soruda yöntemlerin ilk 5 sonucu (makale başına tek paragraf). Alaka değerlendirmesi açıklama amaçlıdır.*
+*Tablo 11. Test setleri dışındaki örnek bir Türkçe soruda yöntemlerin ilk 5 sonucu (makale başına tek paragraf). Alaka değerlendirmesi açıklama amaçlıdır.*
 
 **Konuya göre başarı.** Şekil 7, klinik soru testindeki 30 sorunun her birinde dokuz çalıştırmanın MRR@10 değerini konu gruplarıyla birlikte gösterir. Türkçe sorularda en zayıf konu ortopedidir (hibrit füzyon 0,54; çeviri + BM25 0,15). Aynı sorular İngilizce sorulduğunda yeniden sıralama 1,0'a ulaştığından, bu düşüşün nedeni soruların zorluğu değil, "çapraz bağ" ve "topallık" gibi Türkçe terimlerdir. Koleksiyonda iyi temsil edilen enfeksiyon ve farmakoloji konularında Türkçe sorular da başarılıdır (çok dilli embedding 0,80 ve 0,87). Bazı sorulardaki düşük başarının nedeni ise yöntem değil koleksiyondur: insülin protokolleri ve Cushing sendromu tanı testleri gibi klinik rehber niteliğindeki bilgiler, iki derginin araştırma makalelerinde paragraf düzeyinde yer almıyor (C02, C04). Çevirisiz BM25 Türkçe sorularda yalnızca iki dilde aynı yazılan bir terim içeren dört soruda sonuç verdi (FIP, mitral, gabapentin, mastitis). En çarpıcı örnek şap aşılaması sorusudur (C30): Türkçe soru hiçbir yöntemle ilk 10'da alakalı paragraf bulamadı; aynı soru İngilizce sorulduğunda çok dilli embedding ve iki hibrit yöntem ilk sırada alakalı paragraf getirdi.
 
@@ -371,7 +353,7 @@ Bu test makale bulma testinden daha zordur, çünkü sorular genel klinik sorula
 
 ### 3.4. Sonuç ve öneriler
 
-Bu projede, Türkçe ya da İngilizce bir soruya açık erişimli veteriner literatüründen kaynaklı paragraflarla yanıt veren VetLit sistemi geliştirildi ve beş arama yöntemi iki dilde, iki test setinde karşılaştırıldı. Beş hedeften dördü tamamen sağlandı; Ö3 ise veteriner hekim kontrolü yapılamadığı için kısmen sağlandı (Tablo 11).
+Bu projede, Türkçe ya da İngilizce bir soruya açık erişimli veteriner literatüründen kaynaklı paragraflarla yanıt veren VetLit sistemi geliştirildi ve beş arama yöntemi iki dilde, iki test setinde karşılaştırıldı. Beş hedeften dördü tamamen sağlandı; Ö3 ise veteriner hekim kontrolü yapılamadığı için kısmen sağlandı (Tablo 10).
 
 Projenin ana sonucu, Türkçe bir soruyla İngilizce veteriner literatüründe etkili arama yapılabileceğidir: çeviri ile çok dilli modeli birleştiren hibrit füzyon, Türkçe sorularda İngilizce sorulara çok yakın başarıya ulaştı. Genel amaçlı makine çevirisinin veteriner terimlerindeki hataları ise hem çeviriye dayalı aramayı hem de yeniden sıralamayı zayıflatan başlıca etkendir. Bu sonuçlara göre sistemin varsayılan ayarı, Türkçe sorular için hibrit füzyon, İngilizce sorular için hibrit + yeniden sıralama olarak belirlendi.
 
