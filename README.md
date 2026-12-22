@@ -79,6 +79,11 @@ Bütün tablolar ve anlamlılık testleri: [`eval/results_clinical.md`](eval/res
 
 ## Arayüzden görüntüler
 
+![VetLit kısa tanıtım](docs/vetlit_demo.gif)
+
+<p align="center"><sub>Türkçe soruda sistem hibrit füzyonu seçer ve soruyu BM25 için İngilizceye çevirir; İngilizce soruda
+hibrit + yeniden sıralamaya geçer.</sub></p>
+
 <table>
 <tr>
 <td width="50%"><img src="report/figures/sekil_4.png" alt="Yöntem karşılaştırma ekranı"></td>
@@ -89,6 +94,10 @@ Bütün tablolar ve anlamlılık testleri: [`eval/results_clinical.md`](eval/res
 <td><sub><b>Uyarı:</b> sonuçların hiçbiri soruya yeterince yakın değilse (alaka tahmini %65'in altında) kullanıcı uyarılır.</sub></td>
 </tr>
 </table>
+
+![Değerlendirme sekmesi](docs/ekran_degerlendirme.png)
+
+<p align="center"><sub><b>Değerlendirme sekmesi:</b> iki testin sonuçları arayüzün içinde de görülebilir.</sub></p>
 
 <details>
 <summary><b>Soru bazında sonuçlar (ısı haritası)</b></summary>
@@ -181,6 +190,7 @@ src/calibrate_confidence.py  "cevap bulunamamış olabilir" eşiğinin seçimi
 app.py                       Streamlit arayüzü
 eval/                        soru setleri, etiketler, çalıştırmalar, sonuç tabloları
 report/                      sonuç raporunun kaynağı, şekiller, Word çıktısı üreten betik
+docs/                        README'deki arayüz görüntüleri
 ```
 </details>
 

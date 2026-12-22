@@ -130,8 +130,8 @@ function table(lines, size = TABLE) {
 }
 
 // ---------------------------------------------------------------- kapak
-// Ayrı sayfa, çift çerçeve (2209-A şablonundaki gibi). Üstte AKÜ ve Mühendislik Fakültesi
-// logoları (report/assets/; yoksa atlanır), altında ortalı üniversite/bölüm, ders, proje başlığı,
+// Ayrı sayfa, çerçevesiz. Üstte ortada büyük Mühendislik Fakültesi
+// logosu (report/assets/; yoksa atlanır), altında ortalı üniversite/bölüm, ders, proje başlığı,
 // yürütücü, danışman ve tarih. Bu bir ders projesidir, TÜBİTAK desteği alınmamıştır.
 const ASSETS = path.join(__dirname, "assets");
 function logo(file, heightPx) {
@@ -158,16 +158,15 @@ function coverPage(meta) {
     new Paragraph({ children, alignment: AlignmentType.CENTER, spacing: { before, after: 0, line } });
   const up = x => (x || "").toLocaleUpperCase("tr-TR");
   const [uni, dept] = meta.uni.split(/\s*\/\s*/);
-  const logos = [logo("aku_logo.png", 104), logo("aku_muhendislik_logo.png", 104)].filter(Boolean);
-  const logoRow = logos.flatMap((l, k) => (k ? [T("                    "), l] : [l]));
+  const lg = logo("aku_muhendislik_logo.png", 175);  // yalnızca Mühendislik Fakültesi logosu, büyük ve ortada
   return [
-    ...(logoRow.length ? [P(logoRow, 300)] : []),
-    P([B(up(uni), 26)], 500),
+    ...(lg ? [P([lg], 0)] : []),
+    P([B(up(uni), 26)], 400),
     P([B(up(dept))], 80),
-    P([B("DOĞAL DİL İŞLEME DERSİ")], 1300),
+    P([B("DOĞAL DİL İŞLEME DERSİ")], 1000),
     P([B("DÖNEM PROJESİ SONUÇ RAPORU")], 80),
-    P([B(meta.title, 28)], 1300, 340),
-    P([B("Proje Yürütücüsü")], 1500),
+    P([B(meta.title, 28)], 1000, 340),
+    P([B("Proje Yürütücüsü")], 1100),
     P([...runs(meta.owner, { size: 24 })], 60),
     P([B("Danışman")], 400),
     P([...runs(meta.advisor, { size: 24 })], 60),
